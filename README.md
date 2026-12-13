@@ -93,7 +93,7 @@ curl -s -X POST "$BASE/web/test/scenario/load/S01" -H "Authorization: Bearer $TO
 
 两端 Token **不可混用**；客户端接口从 Token 取 `accountId`，勿信请求体里的账号 ID。免登录：方法/类 `@Anonymous`，另有 `/login`、`/register`、`/captchaImage`、`/test-support/**` 等 path 白名单。
 
-**联调质衡时注意**：插件「项目级上传」在质衡 `auth_config` 为空时只会种子**通用单套** Bearer（不分端、不带匿名 path）。本靶场双端 JWT 请到测试项目鉴权配置手工贴双端 Profile：`/api/` → `flow.token`，`/system|/monitor|/tool|/web/` → `flow.adminToken`，并带上上述匿名 path。说明见质衡 [`project-summary.md` §4](https://github.com/qualitest-hq/qualitest/blob/main/docs/project-summary.md) · [`project-template.md`](https://github.com/qualitest-hq/qualitest/blob/main/docs/project-template.md)（建项建议勾「管理端 Bearer」+「客户端 Bearer」）。
+**联调质衡时注意**：插件「项目级上传」在质衡 `auth_config` 为空时只会种子**通用单套** Bearer（不分端、不带匿名 path）。本靶场双端 JWT 请到测试项目鉴权配置手工贴双端 Profile：`/api/` → `flow.token`，`/system|/monitor|/tool|/web/` → `flow.adminToken`，并带上上述匿名 path。说明见质衡 [`project-summary.md` §4](https://github.com/qualitest-hq/qualitest/blob/main/docs/project-summary.md) · [`project-template.md`](https://github.com/qualitest-hq/qualitest/blob/main/docs/project-template.md)（建项优先勾「商城双端 Bearer」一套即可）。
 
 ## Swagger 与质衡
 
@@ -102,7 +102,7 @@ curl -s -X POST "$BASE/web/test/scenario/load/S01" -H "Authorization: Bearer $TO
 
 ## AI 测试流自然语言
 
-在质衡测试流画布中使用 **AI 设计助手** 时，见 **[docs/ai-test-flow-prompts.md](docs/ai-test-flow-prompts.md)**：先按上文 **命令加载** 标注场景，再粘贴提示正文（鉴权模板不内置商城业务芯片）。账号、SPU/SKU/券 ID、停用状态等 AI 无法推断的信息已写入提示正文。
+在质衡测试流画布中使用 **AI 设计助手** 时，见 **[docs/ai-test-flow-prompts.md](docs/ai-test-flow-prompts.md)**：先按上文 **命令加载** 标注场景，再粘贴提示正文。账号、SPU/SKU/券 ID、停用状态等 AI 无法推断的信息已写入提示正文。
 
 使用前请先将 demo 接口上传到质衡测试项目，并将环境 `baseUrl` 指向 `http://localhost:8801`。
 
